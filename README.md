@@ -97,7 +97,7 @@ uv run delivery_optimizer.py --date 2025-10-22 --output custom_routes.csv --outp
 13 Jasper Example
 
 ```bash
-uv run python delivery_optimizer.py --date 2025-10-22 --depot-lat 44.0089146 --depot-lng -77.1508638
+uv run python delivery_optimizer.py --date 2025-10-23 --depot-lat 44.0089146 --depot-lng -77.1508638 --format pdf --output-dir out
 ```
 
 ## Command Line Options

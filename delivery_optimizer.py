@@ -10,8 +10,9 @@ A command-line application that:
 
 Usage:
     python delivery_optimizer.py --date 2025-10-22
-    python delivery_optimizer.py --date 2025-10-22 --depot-lat 40.7589 --depot-lng -73.9851
-    python delivery_optimizer.py --start-date 2025-10-22 --end-date 2025-10-24
+    python delivery_optimizer.py --date 2025-10-22 --format pdf
+    python delivery_optimizer.py --date 2025-10-22 --depot-lat 40.7589 --depot-lng -73.9851 --format both
+    python delivery_optimizer.py --start-date 2025-10-22 --end-date 2025-10-24 --format pdf-detailed
 """
 
 import argparse
@@ -24,9 +25,10 @@ from dotenv import load_dotenv
 
 # Import our modules
 from auth import APIAuthenticator
-from orders_client import OrdersAPIClient
+from orders_client import OrdersAPIClient, Order
 from route_optimizer import RouteOptimizer
 from csv_generator import CSVGenerator
+from pdf_generator import PDFGenerator
 
 
 def setup_logging(log_level: str = "INFO") -> None:
@@ -70,14 +72,15 @@ def parse_arguments() -> argparse.Namespace:
         epilog="""
 Examples:
   %(prog)s --date 2025-10-22
-  %(prog)s --date 2025-10-22 --depot-lat 40.7589 --depot-lng -73.9851
-  %(prog)s --start-date 2025-10-22 --end-date 2025-10-24
-  %(prog)s --date 2025-10-22 --algorithm nearest_neighbor
+  %(prog)s --date 2025-10-22 --format pdf
+  %(prog)s --date 2025-10-22 --depot-lat 40.7589 --depot-lng -73.9851 --format both
+  %(prog)s --start-date 2025-10-22 --end-date 2025-10-24 --format pdf-detailed
+  %(prog)s --date 2025-10-22 --algorithm nearest_neighbor --format pdf
         """,
     )
 
-    # Date options (mutually exclusive)
-    date_group = parser.add_mutually_exclusive_group(required=True)
+    # Date options (mutually exclusive) - not required in demo mode
+    date_group = parser.add_mutually_exclusive_group(required=False)
     date_group.add_argument(
         "--date", type=str, help="Single fulfillment date (YYYY-MM-DD)"
     )
@@ -113,8 +116,27 @@ Examples:
     parser.add_argument(
         "--output-dir",
         type=str,
-        default="./",
-        help="Output directory for CSV files (default: current directory)",
+        default="./out",
+        help="Output directory for output files (default: current directory)",
+    )
+
+    # Export format options
+    parser.add_argument(
+        "--format",
+        type=str,
+        choices=["csv", "pdf", "pdf-detailed", "both"],
+        default="pdf",
+        help="Output format: csv, pdf (compact), pdf-detailed, or both (default: pdf)",
+    )
+    parser.add_argument(
+        "--pdf-filename", type=str, help="Custom PDF filename (optional)"
+    )
+
+    # Demo mode
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Run in demo mode with sample data (no API required)",
     )
 
     # Other options
@@ -149,6 +171,167 @@ def parse_date(date_str: str) -> date:
         ) from e
 
 
+def create_sample_orders():
+    """Create sample orders for demo mode"""
+    sample_data = [
+        {
+            "id": "ORD-001",
+            "customer": {
+                "first_name": "Alice",
+                "last_name": "Johnson",
+                "email": "alice@example.com",
+                "company": "Tech Corp",
+            },
+            "fulfillment": {
+                "instructions": "Leave package at front door",
+                "fulfillment_date": "2025-10-22",
+                "shipping_address": {
+                    "formatted_address": "123 Main St, New York, NY 10001",
+                    "latitude": "40.7589",
+                    "longitude": "-73.9851",
+                },
+            },
+            "status": "pending",
+            "total": 125.50,
+            "order_entries": [
+                {
+                    "product_name": "Laptop Stand",
+                    "unit_quantity": 1,
+                    "package_name": "Box",
+                },
+                {
+                    "product_name": "Wireless Mouse",
+                    "unit_quantity": 2,
+                    "package_name": "Small Package",
+                },
+            ],
+        },
+        {
+            "id": "ORD-002",
+            "customer": {
+                "first_name": "Bob",
+                "last_name": "Smith",
+                "email": "bob@example.com",
+            },
+            "fulfillment": {
+                "instructions": "Ring doorbell twice, apartment 4B",
+                "fulfillment_date": "2025-10-22",
+                "shipping_address": {
+                    "formatted_address": "456 Oak Avenue, Brooklyn, NY 11201",
+                    "latitude": "40.6892",
+                    "longitude": "-73.9442",
+                },
+            },
+            "status": "pending",
+            "total": 89.99,
+            "order_entries": [
+                {
+                    "product_name": "Office Chair",
+                    "unit_quantity": 1,
+                    "package_name": "Large Box",
+                }
+            ],
+        },
+        {
+            "id": "ORD-003",
+            "customer": {
+                "first_name": "Carol",
+                "last_name": "Davis",
+                "email": "carol@example.com",
+                "company": "Design Studio",
+            },
+            "fulfillment": {
+                "instructions": "Call customer on arrival - fragile items",
+                "fulfillment_date": "2025-10-22",
+                "shipping_address": {
+                    "formatted_address": "789 Pine Street, Queens, NY 11354",
+                    "latitude": "40.7614",
+                    "longitude": "-73.8370",
+                },
+            },
+            "status": "pending",
+            "total": 234.75,
+            "order_entries": [
+                {
+                    "product_name": "Graphics Tablet",
+                    "unit_quantity": 1,
+                    "package_name": "Box",
+                },
+                {
+                    "product_name": "Stylus Set",
+                    "unit_quantity": 3,
+                    "package_name": "Small Package",
+                },
+            ],
+        },
+        {
+            "id": "ORD-004",
+            "customer": {
+                "first_name": "David",
+                "last_name": "Wilson",
+                "email": "david@business.com",
+                "company": "Wilson Industries",
+            },
+            "fulfillment": {
+                "instructions": "Business delivery - ask for receiving department",
+                "fulfillment_date": "2025-10-22",
+                "shipping_address": {
+                    "formatted_address": "321 Business Blvd, Manhattan, NY 10018",
+                    "latitude": "40.7505",
+                    "longitude": "-73.9934",
+                },
+            },
+            "status": "pending",
+            "total": 1456.00,
+            "order_entries": [
+                {
+                    "product_name": "Server Equipment",
+                    "unit_quantity": 1,
+                    "package_name": "Large Crate",
+                },
+                {
+                    "product_name": "Network Cables",
+                    "unit_quantity": 10,
+                    "package_name": "Box",
+                },
+            ],
+        },
+        {
+            "id": "ORD-005",
+            "customer": {
+                "first_name": "Eva",
+                "last_name": "Martinez",
+                "email": "eva@example.com",
+            },
+            "fulfillment": {
+                "instructions": "Signature required - high value package",
+                "fulfillment_date": "2025-10-22",
+                "shipping_address": {
+                    "formatted_address": "654 Sunset Drive, Staten Island, NY 10314",
+                    "latitude": "40.5795",
+                    "longitude": "-74.1502",
+                },
+            },
+            "status": "pending",
+            "total": 678.25,
+            "order_entries": [
+                {
+                    "product_name": "Smart Watch",
+                    "unit_quantity": 1,
+                    "package_name": "Small Box",
+                },
+                {
+                    "product_name": "Charging Cable",
+                    "unit_quantity": 2,
+                    "package_name": "Package",
+                },
+            ],
+        },
+    ]
+
+    return [Order(data) for data in sample_data]
+
+
 def main():
     """Main application entry point"""
     try:
@@ -161,47 +344,66 @@ def main():
 
         logger.info("Starting Delivery Route Optimizer")
 
-        # Load configuration
-        try:
-            config = load_configuration()
-            logger.info("Configuration loaded successfully")
-        except ValueError as e:
-            logger.error(f"Configuration error: {e}")
-            logger.error("Please check your .env file or environment variables")
-            return 1
-
-        # Initialize components
-        logger.info("Initializing API authenticator...")
-        authenticator = APIAuthenticator(
-            config["api_base_url"], config["api_username"], config["api_password"]
-        )
-
-        # Authenticate
-        logger.info("Authenticating with API...")
-        if not authenticator.authenticate():
-            logger.error("Authentication failed")
-            return 1
-
-        # Initialize API client
-        orders_client = OrdersAPIClient(authenticator)
-
-        # Parse dates and fetch orders
-        logger.info("Fetching orders...")
-        if args.date:
-            fulfillment_date = parse_date(args.date)
-            orders = orders_client.fetch_orders_by_fulfillment_date(fulfillment_date)
-            date_info = f"date {fulfillment_date}"
+        # Handle demo mode or API mode
+        if args.demo:
+            logger.info("Running in demo mode with sample data")
+            orders = create_sample_orders()
+            logger.info(f"Created {len(orders)} sample orders")
+            config = {
+                "output_file": "demo_delivery_routes.csv"
+            }  # Default config for demo
         else:
-            start_date = parse_date(args.start_date)
-            end_date = parse_date(args.end_date)
-            orders = orders_client.fetch_orders_by_date_range(start_date, end_date)
-            date_info = f"date range {start_date} to {end_date}"
+            # Validate date arguments for API mode
+            if not (args.date or (args.start_date and args.end_date)):
+                logger.error("Date arguments are required when not in demo mode")
+                logger.error(
+                    "Use --date YYYY-MM-DD or --start-date YYYY-MM-DD --end-date YYYY-MM-DD"
+                )
+                return 1
 
-        if not orders:
-            logger.warning(f"No orders found for {date_info}")
-            return 0
+            # Load configuration
+            try:
+                config = load_configuration()
+                logger.info("Configuration loaded successfully")
+            except ValueError as e:
+                logger.error(f"Configuration error: {e}")
+                logger.error("Please check your .env file or environment variables")
+                return 1
 
-        logger.info(f"Found {len(orders)} orders with valid coordinates")
+            # Initialize components
+            logger.info("Initializing API authenticator...")
+            authenticator = APIAuthenticator(
+                config["api_base_url"], config["api_username"], config["api_password"]
+            )
+
+            # Authenticate
+            logger.info("Authenticating with API...")
+            if not authenticator.authenticate():
+                logger.error("Authentication failed")
+                return 1
+
+            # Initialize API client
+            orders_client = OrdersAPIClient(authenticator)
+
+            # Parse dates and fetch orders
+            logger.info("Fetching orders...")
+            if args.date:
+                fulfillment_date = parse_date(args.date)
+                orders = orders_client.fetch_orders_by_fulfillment_date(
+                    fulfillment_date
+                )
+                date_info = f"date {fulfillment_date}"
+            else:
+                start_date = parse_date(args.start_date)
+                end_date = parse_date(args.end_date)
+                orders = orders_client.fetch_orders_by_date_range(start_date, end_date)
+                date_info = f"date range {start_date} to {end_date}"
+
+            if not orders:
+                logger.warning(f"No orders found for {date_info}")
+                return 0
+
+            logger.info(f"Found {len(orders)} orders with valid coordinates")
 
         # Initialize route optimizer
         depot_location = None
@@ -224,20 +426,68 @@ def main():
         logger.info(f"Route optimization completed successfully")
         logger.info(f"Total distance: {total_distance:.2f} km")
 
-        # Generate CSV output
-        logger.info("Generating CSV output...")
-        csv_generator = CSVGenerator(output_dir=args.output_dir)
+        # Generate output files based on format selection
+        generated_files = []
 
-        output_filename = args.output or config["output_file"]
-        csv_filepath = csv_generator.generate_delivery_csv(
-            optimized_orders,
-            filename=output_filename,
-            optimization_info=optimization_info,
-        )
+        if args.format in ["csv", "both"]:
+            logger.info("Generating CSV output...")
+            csv_generator = CSVGenerator(output_dir=args.output_dir)
 
-        # Validate output
-        if csv_generator.validate_csv_output(csv_filepath):
-            logger.info(f"✅ Success! Delivery route CSV generated: {csv_filepath}")
+            output_filename = args.output or config["output_file"]
+            csv_filepath = csv_generator.generate_delivery_csv(
+                optimized_orders,
+                filename=output_filename,
+                optimization_info=optimization_info,
+            )
+
+            # Generate CSV summary report
+            summary_filepath = csv_generator.generate_summary_report(
+                optimized_orders, optimization_info
+            )
+
+            # Validate CSV output
+            if csv_generator.validate_csv_output(csv_filepath):
+                logger.info(f"✅ CSV generated: {csv_filepath}")
+                logger.info(f"✅ CSV summary generated: {summary_filepath}")
+                generated_files.extend([csv_filepath, summary_filepath])
+            else:
+                logger.error("CSV validation failed")
+                return 1
+
+        if args.format in ["pdf", "pdf-detailed", "both"]:
+            logger.info("Generating PDF output...")
+            pdf_generator = PDFGenerator(output_dir=args.output_dir)
+
+            # Generate compact PDF
+            if args.format in ["pdf", "both"]:
+                pdf_filename = args.pdf_filename or None
+                # Format title - use the original string or format the parsed date
+                if args.date:
+                    pdf_title = f"CFC Delivery Route: {args.date}"
+                elif args.start_date and args.end_date:
+                    pdf_title = (
+                        f"CFC Delivery Route: {args.start_date} to {args.end_date}"
+                    )
+                else:
+                    pdf_title = "CFC Delivery Route"
+                pdf_filepath = pdf_generator.generate_delivery_pdf(
+                    optimized_orders,
+                    filename=pdf_filename,
+                    optimization_info=optimization_info,
+                    title=pdf_title,
+                )
+                logger.info(f"✅ Compact PDF generated: {pdf_filepath}")
+                generated_files.append(pdf_filepath)
+
+            # Generate detailed PDF
+            if args.format == "pdf-detailed":
+                detailed_pdf_filepath = pdf_generator.generate_detailed_pdf(
+                    optimized_orders, optimization_info, filename=args.pdf_filename
+                )
+                logger.info(f"✅ Detailed PDF generated: {detailed_pdf_filepath}")
+                generated_files.append(detailed_pdf_filepath)
+
+        if generated_files:
 
             # Print summary to console
             print(f"\n{'='*50}")
@@ -246,21 +496,30 @@ def main():
             print(f"Orders processed: {len(optimized_orders)}")
             print(f"Total distance: {total_distance:.2f} km")
             print(f"Algorithm used: {optimization_info.get('algorithm_used', 'N/A')}")
-            print(f"Output file: {csv_filepath}")
+            print(f"Output format: {args.format}")
+
+            print(f"\nGenerated files:")
+            for file_path in generated_files:
+                print(f"  📄 {file_path}")
 
             if depot_location:
                 print(
-                    f"Depot location: {depot_location[0]:.6f}, {depot_location[1]:.6f}"
+                    f"\nDepot location: {depot_location[0]:.6f}, {depot_location[1]:.6f}"
                 )
 
             print(f"\nDelivery sequence:")
             for i, order in enumerate(optimized_orders, 1):
                 print(f"  {i}. {order.display_name} - Order #{order.order_id}")
 
-            print(f"\n📍 Open the CSV file for complete delivery details!")
+            if args.format in ["pdf", "pdf-detailed", "both"]:
+                print(
+                    f"\n📄 PDF files provide compact route summaries for operational use!"
+                )
+            else:
+                print(f"\n📍 Open the CSV file for complete delivery details!")
 
         else:
-            logger.error("CSV validation failed")
+            logger.error("No output files were generated successfully")
             return 1
 
         return 0

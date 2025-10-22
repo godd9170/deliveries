@@ -13,6 +13,7 @@ from typing import List
 from orders_client import Order
 from route_optimizer import RouteOptimizer
 from csv_generator import CSVGenerator
+from pdf_generator import PDFGenerator
 
 # Sample order data
 SAMPLE_ORDERS_DATA = [
@@ -206,10 +207,51 @@ def demo_csv_generation():
         print("❌ CSV validation failed!")
 
 
+def demo_pdf_generation():
+    """Demo PDF file generation"""
+    print("=" * 60)
+    print("DEMO 4: PDF Generation")
+    print("=" * 60)
+
+    # Create sample orders and optimize
+    orders = create_sample_orders()
+    depot_location = (40.7505, -73.9934)
+
+    optimizer = RouteOptimizer(starting_location=depot_location)
+    optimized_orders, total_distance, optimization_info = optimizer.optimize_route(
+        orders, "auto"
+    )
+
+    # Generate PDF
+    pdf_generator = PDFGenerator(output_dir="./demo_output/")
+
+    # Generate compact PDF
+    pdf_filepath = pdf_generator.generate_delivery_pdf(
+        optimized_orders,
+        filename="demo_delivery_route.pdf",
+        optimization_info=optimization_info,
+        title="CFC Delivery Route: 2025-10-16",  # Demo title
+    )
+
+    print(f"📄 Compact PDF generated: {pdf_filepath}")
+
+    # Generate detailed PDF report
+    detailed_pdf_filepath = pdf_generator.generate_detailed_pdf(
+        optimized_orders, optimization_info, filename="demo_detailed_report.pdf"
+    )
+
+    print(f"📋 Detailed PDF report generated: {detailed_pdf_filepath}")
+    print("\n📊 PDF Features:")
+    print("   • Route information summary at top")
+    print("   • Compact order table with key details")
+    print("   • Order summaries with item details")
+    print("   • Professional formatting for operational use")
+
+
 def demo_algorithm_comparison():
     """Demo different optimization algorithms"""
     print("=" * 60)
-    print("DEMO 4: Algorithm Comparison")
+    print("DEMO 5: Algorithm Comparison")
     print("=" * 60)
 
     orders = create_sample_orders()
@@ -264,11 +306,14 @@ def main():
         demo_csv_generation()
         print("\n" + "=" * 60 + "\n")
 
+        demo_pdf_generation()
+        print("\n" + "=" * 60 + "\n")
+
         demo_algorithm_comparison()
 
         print("\n" + "=" * 60)
         print("✅ All demos completed successfully!")
-        print("📁 Check the 'demo_output' folder for generated CSV files")
+        print("📁 Check the 'demo_output' folder for generated CSV and PDF files")
         print("=" * 60)
 
     except Exception as e:

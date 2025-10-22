@@ -8,3 +8,5 @@ env/
 .venv/
 uv.lock
 .python-version
+*.log
+out/

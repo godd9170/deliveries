@@ -24,10 +24,11 @@ class Order:
         self.customer_name = f"{first_name} {last_name}".strip()
         self.customer_email = customer.get("email", "")
         self.company = customer.get("company", "")
+        self.phone = customer.get("phone", "")
+        self.customer_notes = data.get("customer_note", "")
 
         # Notes and instructions
         fulfillment = data.get("fulfillment", {})
-        self.customer_notes = fulfillment.get("instructions", "")
         self.fulfillment_date = fulfillment.get("fulfillment_date", "")
 
         # Address and location from shipping_address
@@ -41,15 +42,53 @@ class Order:
         self.total = data.get("total", 0)
         self.order_entries = data.get("order_entries", [])
 
-    def get_order_summary(self) -> str:
-        """Get a summary of order items"""
+    def get_order_items(self) -> List[str]:
+        """Get a list of order items as individual strings"""
         items = []
         for entry in self.order_entries:
             product_name = entry.get("product_name", "")
             quantity = entry.get("unit_quantity", 1)
             package_name = entry.get("package_name", "")
-            items.append(f"{quantity} {package_name} {product_name}")
-        return "; ".join(items)
+
+            # Check for product description that might contain HTML
+            description = entry.get("product_description", "") or entry.get(
+                "description", ""
+            )
+
+            item_text = f"{quantity} {package_name} {product_name}"
+            if description:
+                item_text += f" - {description}"
+
+            items.append(item_text)
+        return items
+
+    def get_order_items_by_vendor(self) -> Dict[str, List[str]]:
+        """Get order items grouped by vendor name"""
+        vendors = {}
+        for entry in self.order_entries:
+            vendor_name = entry.get("vendor_name", "Unknown Vendor")
+            product_name = entry.get("product_name", "")
+            quantity = entry.get("unit_quantity", 1)
+            package_name = entry.get("package_name", "")
+
+            # Check for product description that might contain HTML
+            description = entry.get("product_description", "") or entry.get(
+                "description", ""
+            )
+
+            item_text = f"{quantity} {package_name} {product_name}"
+            if description:
+                item_text += f" - {description}"
+
+            if vendor_name not in vendors:
+                vendors[vendor_name] = []
+            vendors[vendor_name].append(item_text)
+
+        return vendors
+
+    def get_order_summary(self) -> str:
+        """Get a summary of order items as a formatted string"""
+        return "; ".join(self.get_order_items())
 
     @property
     def display_name(self) -> str:
@@ -70,6 +109,7 @@ class Order:
             "customer_name": self.customer_name,
             "customer_email": self.customer_email,
             "company": self.company,
+            "phone": self.phone,
             "display_name": self.display_name,
             "address": self.address,
             "customer_notes": self.customer_notes,
