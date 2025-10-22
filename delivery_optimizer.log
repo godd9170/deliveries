@@ -1,0 +1,445 @@
+2025-10-22 13:23:42,970 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:23:42,970 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:23:42,970 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:23:42,970 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:23:43,178 - auth - ERROR - Authentication failed: 404
+2025-10-22 13:23:43,178 - __main__ - ERROR - Authentication failed
+2025-10-22 13:28:21,219 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:28:21,219 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:28:21,219 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:28:21,219 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:28:21,447 - auth - ERROR - Authentication failed: 403 - 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="robots" content="NONE,NOARCHIVE">
+  <title>403 Forbidden</title>
+  <style type="text/css">
+    html * { padding:0; margin:0; }
+    body * { padding:10px 20px; }
+    body * * { padding:0; }
+    body { font:small sans-serif; background:#eee; color:#000; }
+    body>div { border-bottom:1px solid #ddd; }
+    h1 { font-weight:normal; margin-bottom:.4em; }
+    h1 span { font-size:60%; color:#666; font-weight:normal; }
+    #info { background:#f6f6f6; }
+    #info ul { margin: 0.5em 4em; }
+    #info p, #summary p { padding-top:10px; }
+    #summary { background: #ffc; }
+    #explanation { background:#eee; border-bottom: 0px none; }
+  </style>
+</head>
+<body>
+<div id="summary">
+  <h1>Forbidden <span>(403)</span></h1>
+  <p>CSRF verification failed. Request aborted.</p>
+
+  <p>You are seeing this message because this HTTPS site requires a “Referer header” to be sent by your web browser, but none was sent. This header is required for security reasons, to ensure that your browser is not being hijacked by third parties.</p>
+  <p>If you have configured your browser to disable “Referer” headers, please re-enable them, at least for this site, or for HTTPS connections, or for “same-origin” requests.</p>
+  <p>If you are using the &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt; tag or including the “Referrer-Policy: no-referrer” header, please remove them. The CSRF protection requires the “Referer” header to do strict referer checking. If you’re concerned about privacy, use alternatives like &lt;a rel=&quot;noreferrer&quot; …&gt; for links to third-party sites.</p>
+
+
+</div>
+
+<div id="explanation">
+  <p><small>More information is available with DEBUG=True.</small></p>
+</div>
+
+</body>
+</html>
+
+2025-10-22 13:28:21,448 - __main__ - ERROR - Authentication failed
+2025-10-22 13:31:22,794 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:31:22,795 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:31:22,795 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:31:22,795 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:31:23,179 - auth - ERROR - Authentication failed: 403 - 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="robots" content="NONE,NOARCHIVE">
+  <title>403 Forbidden</title>
+  <style type="text/css">
+    html * { padding:0; margin:0; }
+    body * { padding:10px 20px; }
+    body * * { padding:0; }
+    body { font:small sans-serif; background:#eee; color:#000; }
+    body>div { border-bottom:1px solid #ddd; }
+    h1 { font-weight:normal; margin-bottom:.4em; }
+    h1 span { font-size:60%; color:#666; font-weight:normal; }
+    #info { background:#f6f6f6; }
+    #info ul { margin: 0.5em 4em; }
+    #info p, #summary p { padding-top:10px; }
+    #summary { background: #ffc; }
+    #explanation { background:#eee; border-bottom: 0px none; }
+  </style>
+</head>
+<body>
+<div id="summary">
+  <h1>Forbidden <span>(403)</span></h1>
+  <p>CSRF verification failed. Request aborted.</p>
+
+  <p>You are seeing this message because this HTTPS site requires a “Referer header” to be sent by your web browser, but none was sent. This header is required for security reasons, to ensure that your browser is not being hijacked by third parties.</p>
+  <p>If you have configured your browser to disable “Referer” headers, please re-enable them, at least for this site, or for HTTPS connections, or for “same-origin” requests.</p>
+  <p>If you are using the &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt; tag or including the “Referrer-Policy: no-referrer” header, please remove them. The CSRF protection requires the “Referer” header to do strict referer checking. If you’re concerned about privacy, use alternatives like &lt;a rel=&quot;noreferrer&quot; …&gt; for links to third-party sites.</p>
+
+
+</div>
+
+<div id="explanation">
+  <p><small>More information is available with DEBUG=True.</small></p>
+</div>
+
+</body>
+</html>
+
+2025-10-22 13:31:23,180 - __main__ - ERROR - Authentication failed
+2025-10-22 13:31:59,817 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:31:59,818 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:31:59,818 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:31:59,818 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:32:00,271 - auth - ERROR - Authentication failed: 403 - 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="robots" content="NONE,NOARCHIVE">
+  <title>403 Forbidden</title>
+  <style type="text/css">
+    html * { padding:0; margin:0; }
+    body * { padding:10px 20px; }
+    body * * { padding:0; }
+    body { font:small sans-serif; background:#eee; color:#000; }
+    body>div { border-bottom:1px solid #ddd; }
+    h1 { font-weight:normal; margin-bottom:.4em; }
+    h1 span { font-size:60%; color:#666; font-weight:normal; }
+    #info { background:#f6f6f6; }
+    #info ul { margin: 0.5em 4em; }
+    #info p, #summary p { padding-top:10px; }
+    #summary { background: #ffc; }
+    #explanation { background:#eee; border-bottom: 0px none; }
+  </style>
+</head>
+<body>
+<div id="summary">
+  <h1>Forbidden <span>(403)</span></h1>
+  <p>CSRF verification failed. Request aborted.</p>
+
+  <p>You are seeing this message because this HTTPS site requires a “Referer header” to be sent by your web browser, but none was sent. This header is required for security reasons, to ensure that your browser is not being hijacked by third parties.</p>
+  <p>If you have configured your browser to disable “Referer” headers, please re-enable them, at least for this site, or for HTTPS connections, or for “same-origin” requests.</p>
+  <p>If you are using the &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt; tag or including the “Referrer-Policy: no-referrer” header, please remove them. The CSRF protection requires the “Referer” header to do strict referer checking. If you’re concerned about privacy, use alternatives like &lt;a rel=&quot;noreferrer&quot; …&gt; for links to third-party sites.</p>
+
+
+</div>
+
+<div id="explanation">
+  <p><small>More information is available with DEBUG=True.</small></p>
+</div>
+
+</body>
+</html>
+
+2025-10-22 13:32:00,273 - __main__ - ERROR - Authentication failed
+2025-10-22 13:33:19,259 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:33:19,259 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:33:19,259 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:33:19,259 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:33:19,259 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/api/backoffice/v2/token/
+2025-10-22 13:33:19,586 - auth - ERROR - Authentication failed: 403 - 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="robots" content="NONE,NOARCHIVE">
+  <title>403 Forbidden</title>
+  <style type="text/css">
+    html * { padding:0; margin:0; }
+    body * { padding:10px 20px; }
+    body * * { padding:0; }
+    body { font:small sans-serif; background:#eee; color:#000; }
+    body>div { border-bottom:1px solid #ddd; }
+    h1 { font-weight:normal; margin-bottom:.4em; }
+    h1 span { font-size:60%; color:#666; font-weight:normal; }
+    #info { background:#f6f6f6; }
+    #info ul { margin: 0.5em 4em; }
+    #info p, #summary p { padding-top:10px; }
+    #summary { background: #ffc; }
+    #explanation { background:#eee; border-bottom: 0px none; }
+  </style>
+</head>
+<body>
+<div id="summary">
+  <h1>Forbidden <span>(403)</span></h1>
+  <p>CSRF verification failed. Request aborted.</p>
+
+  <p>You are seeing this message because this HTTPS site requires a “Referer header” to be sent by your web browser, but none was sent. This header is required for security reasons, to ensure that your browser is not being hijacked by third parties.</p>
+  <p>If you have configured your browser to disable “Referer” headers, please re-enable them, at least for this site, or for HTTPS connections, or for “same-origin” requests.</p>
+  <p>If you are using the &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt; tag or including the “Referrer-Policy: no-referrer” header, please remove them. The CSRF protection requires the “Referer” header to do strict referer checking. If you’re concerned about privacy, use alternatives like &lt;a rel=&quot;noreferrer&quot; …&gt; for links to third-party sites.</p>
+
+
+</div>
+
+<div id="explanation">
+  <p><small>More information is available with DEBUG=True.</small></p>
+</div>
+
+</body>
+</html>
+
+2025-10-22 13:33:19,587 - __main__ - ERROR - Authentication failed
+2025-10-22 13:34:02,473 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:34:02,474 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:34:02,474 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:34:02,474 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:34:02,474 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:34:02,951 - auth - INFO - JWT authentication successful
+2025-10-22 13:34:02,953 - __main__ - INFO - Fetching orders...
+2025-10-22 13:34:02,954 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-22
+2025-10-22 13:34:03,892 - auth - ERROR - API request failed: 400 Client Error: Bad Request for url: https://localline.ca/api/backoffice/v2/orders?fulfillment_date=2025-10-22&include_location=True&status=pending
+2025-10-22 13:34:03,892 - orders_client - ERROR - Error fetching orders: 400 Client Error: Bad Request for url: https://localline.ca/api/backoffice/v2/orders?fulfillment_date=2025-10-22&include_location=True&status=pending
+2025-10-22 13:34:03,892 - __main__ - ERROR - Unexpected error: 400 Client Error: Bad Request for url: https://localline.ca/api/backoffice/v2/orders?fulfillment_date=2025-10-22&include_location=True&status=pending
+Traceback (most recent call last):
+  File "/Users/hank/repos/deliveries/delivery_optimizer.py", line 192, in main
+    orders = orders_client.fetch_orders_by_fulfillment_date(fulfillment_date)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hank/repos/deliveries/orders_client.py", line 93, in fetch_orders_by_fulfillment_date
+    response = self.auth.make_request("GET", "/orders", params=params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hank/repos/deliveries/auth.py", line 95, in make_request
+    response.raise_for_status()
+  File "/Users/hank/repos/deliveries/.venv/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://localline.ca/api/backoffice/v2/orders?fulfillment_date=2025-10-22&include_location=True&status=pending
+2025-10-22 13:36:01,155 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:36:01,155 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:36:01,155 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:36:01,156 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:36:01,156 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:36:01,744 - auth - INFO - JWT authentication successful
+2025-10-22 13:36:01,754 - __main__ - INFO - Fetching orders...
+2025-10-22 13:36:01,755 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-22
+2025-10-22 13:36:02,046 - orders_client - WARNING - Order  has invalid coordinates, skipping
+2025-10-22 13:36:02,046 - orders_client - INFO - Successfully fetched 0 orders with valid coordinates
+2025-10-22 13:36:02,046 - __main__ - WARNING - No orders found for date 2025-10-22
+2025-10-22 13:49:07,945 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:49:07,945 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:49:07,945 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:49:07,946 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:49:07,946 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:49:08,582 - auth - INFO - JWT authentication successful
+2025-10-22 13:49:08,585 - __main__ - INFO - Fetching orders...
+2025-10-22 13:49:08,585 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-22
+2025-10-22 13:49:09,530 - orders_client - INFO - Found 0 total orders, processing 0 in this page
+2025-10-22 13:49:09,531 - orders_client - INFO - Successfully fetched 0 orders with valid coordinates
+2025-10-22 13:49:09,531 - __main__ - WARNING - No orders found for date 2025-10-22
+2025-10-22 13:51:05,459 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:51:05,460 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:51:05,460 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:51:05,460 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:51:05,460 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:51:06,187 - auth - INFO - JWT authentication successful
+2025-10-22 13:51:06,189 - __main__ - INFO - Fetching orders...
+2025-10-22 13:51:06,190 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-22
+2025-10-22 13:51:06,498 - orders_client - INFO - Found 0 total orders, processing 0 in this page
+2025-10-22 13:51:06,498 - orders_client - INFO - Successfully fetched 0 orders with valid coordinates
+2025-10-22 13:51:06,498 - __main__ - WARNING - No orders found for date 2025-10-22
+2025-10-22 13:52:27,984 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:52:27,985 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:52:27,985 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:52:27,985 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:52:27,985 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:52:28,500 - auth - INFO - JWT authentication successful
+2025-10-22 13:52:28,503 - __main__ - INFO - Fetching orders...
+2025-10-22 13:52:28,504 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-22
+2025-10-22 13:52:28,701 - orders_client - INFO - Found 0 total orders, processing 0 in this page
+2025-10-22 13:52:28,702 - orders_client - INFO - Successfully fetched 0 orders with valid coordinates
+2025-10-22 13:52:28,702 - __main__ - WARNING - No orders found for date 2025-10-22
+2025-10-22 13:52:38,608 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:52:38,609 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:52:38,609 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:52:38,609 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:52:38,609 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:52:39,390 - auth - INFO - JWT authentication successful
+2025-10-22 13:52:39,393 - __main__ - INFO - Fetching orders...
+2025-10-22 13:52:39,393 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-23
+2025-10-22 13:52:42,829 - orders_client - INFO - Found 18 total orders, processing 18 in this page
+2025-10-22 13:52:42,830 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:52:42,830 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:52:42,830 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:52:42,830 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:52:42,831 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:52:42,831 - orders_client - INFO - Successfully fetched 13 orders with valid coordinates
+2025-10-22 13:52:42,831 - __main__ - INFO - Found 13 orders with valid coordinates
+2025-10-22 13:52:42,831 - __main__ - INFO - Using depot location: (44.0089146, -77.1508638)
+2025-10-22 13:52:42,831 - __main__ - INFO - Optimizing delivery route using auto algorithm...
+2025-10-22 13:52:42,831 - route_optimizer - INFO - Optimizing route for 13 orders using auto algorithm
+2025-10-22 13:52:42,835 - route_optimizer - INFO - Route optimization completed. Total distance: 87.83 km
+2025-10-22 13:52:42,836 - __main__ - INFO - Route optimization completed successfully
+2025-10-22 13:52:42,836 - __main__ - INFO - Total distance: 87.83 km
+2025-10-22 13:52:42,836 - __main__ - INFO - Generating CSV output...
+2025-10-22 13:52:42,836 - __main__ - ERROR - Unexpected error: 'Order' object has no attribute 'order_number'
+Traceback (most recent call last):
+  File "/Users/hank/repos/deliveries/delivery_optimizer.py", line 232, in main
+    csv_filepath = csv_generator.generate_delivery_csv(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hank/repos/deliveries/csv_generator.py", line 67, in generate_delivery_csv
+    "order_number": order.order_number,
+                    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Order' object has no attribute 'order_number'
+2025-10-22 13:54:18,737 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:54:18,737 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:54:18,737 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:54:18,737 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:54:18,737 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:54:19,201 - auth - INFO - JWT authentication successful
+2025-10-22 13:54:19,203 - __main__ - INFO - Fetching orders...
+2025-10-22 13:54:19,203 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-23
+2025-10-22 13:54:22,225 - orders_client - INFO - Found 18 total orders, processing 18 in this page
+2025-10-22 13:54:22,226 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:54:22,226 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:54:22,226 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:54:22,226 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:54:22,226 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:54:22,226 - orders_client - INFO - Successfully fetched 13 orders with valid coordinates
+2025-10-22 13:54:22,227 - __main__ - INFO - Found 13 orders with valid coordinates
+2025-10-22 13:54:22,227 - __main__ - INFO - Using depot location: (44.0089146, -77.1508638)
+2025-10-22 13:54:22,227 - __main__ - INFO - Optimizing delivery route using auto algorithm...
+2025-10-22 13:54:22,227 - route_optimizer - INFO - Optimizing route for 13 orders using auto algorithm
+2025-10-22 13:54:22,231 - route_optimizer - INFO - Route optimization completed. Total distance: 87.83 km
+2025-10-22 13:54:22,231 - __main__ - INFO - Route optimization completed successfully
+2025-10-22 13:54:22,231 - __main__ - INFO - Total distance: 87.83 km
+2025-10-22 13:54:22,231 - __main__ - INFO - Generating CSV output...
+2025-10-22 13:54:22,238 - csv_generator - INFO - CSV file generated successfully: delivery_routes.csv
+2025-10-22 13:54:22,238 - csv_generator - INFO - Generated delivery route for 13 orders
+2025-10-22 13:54:22,238 - csv_generator - INFO - Total route distance: 87.83 km
+2025-10-22 13:54:22,240 - csv_generator - INFO - CSV validation successful: 13 delivery records found
+2025-10-22 13:54:22,240 - __main__ - INFO - ✅ Success! Delivery route CSV generated: delivery_routes.csv
+2025-10-22 13:54:22,240 - __main__ - ERROR - Unexpected error: 'Order' object has no attribute 'order_number'
+Traceback (most recent call last):
+  File "/Users/hank/repos/deliveries/delivery_optimizer.py", line 258, in main
+    print(f"  {i}. {order.customer_name} - Order #{order.order_number}")
+                                                   ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Order' object has no attribute 'order_number'
+2025-10-22 13:55:36,355 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 13:55:36,355 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 13:55:36,355 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 13:55:36,355 - __main__ - INFO - Authenticating with API...
+2025-10-22 13:55:36,355 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 13:55:36,891 - auth - INFO - JWT authentication successful
+2025-10-22 13:55:36,893 - __main__ - INFO - Fetching orders...
+2025-10-22 13:55:36,893 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-23
+2025-10-22 13:55:39,354 - orders_client - INFO - Found 18 total orders, processing 18 in this page
+2025-10-22 13:55:39,355 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:55:39,355 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:55:39,355 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:55:39,355 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:55:39,355 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 13:55:39,355 - orders_client - INFO - Successfully fetched 13 orders with valid coordinates
+2025-10-22 13:55:39,355 - __main__ - INFO - Found 13 orders with valid coordinates
+2025-10-22 13:55:39,355 - __main__ - INFO - Using depot location: (44.0089146, -77.1508638)
+2025-10-22 13:55:39,355 - __main__ - INFO - Optimizing delivery route using auto algorithm...
+2025-10-22 13:55:39,355 - route_optimizer - INFO - Optimizing route for 13 orders using auto algorithm
+2025-10-22 13:55:39,359 - route_optimizer - INFO - Route optimization completed. Total distance: 87.83 km
+2025-10-22 13:55:39,359 - __main__ - INFO - Route optimization completed successfully
+2025-10-22 13:55:39,359 - __main__ - INFO - Total distance: 87.83 km
+2025-10-22 13:55:39,359 - __main__ - INFO - Generating CSV output...
+2025-10-22 13:55:39,366 - csv_generator - INFO - CSV file generated successfully: delivery_routes.csv
+2025-10-22 13:55:39,367 - csv_generator - INFO - Generated delivery route for 13 orders
+2025-10-22 13:55:39,367 - csv_generator - INFO - Total route distance: 87.83 km
+2025-10-22 13:55:39,370 - csv_generator - INFO - CSV validation successful: 13 delivery records found
+2025-10-22 13:55:39,370 - __main__ - INFO - ✅ Success! Delivery route CSV generated: delivery_routes.csv
+2025-10-22 14:01:34,797 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 14:01:34,798 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 14:01:34,798 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 14:01:34,798 - __main__ - INFO - Authenticating with API...
+2025-10-22 14:01:34,798 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 14:01:35,291 - auth - INFO - JWT authentication successful
+2025-10-22 14:01:35,292 - __main__ - INFO - Fetching orders...
+2025-10-22 14:01:35,293 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-23
+2025-10-22 14:01:38,089 - orders_client - INFO - Found 18 total orders, processing 18 in this page
+2025-10-22 14:01:38,090 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:01:38,090 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:01:38,090 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:01:38,090 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:01:38,091 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:01:38,091 - orders_client - INFO - Successfully fetched 13 orders with valid coordinates
+2025-10-22 14:01:38,091 - __main__ - INFO - Found 13 orders with valid coordinates
+2025-10-22 14:01:38,091 - __main__ - INFO - Using depot location: (44.0089146, -77.1508638)
+2025-10-22 14:01:38,091 - __main__ - INFO - Optimizing delivery route using auto algorithm...
+2025-10-22 14:01:38,091 - route_optimizer - INFO - Optimizing route for 13 orders using auto algorithm
+2025-10-22 14:01:38,096 - route_optimizer - INFO - Route optimization completed. Total distance: 87.83 km
+2025-10-22 14:01:38,096 - __main__ - INFO - Route optimization completed successfully
+2025-10-22 14:01:38,096 - __main__ - INFO - Total distance: 87.83 km
+2025-10-22 14:01:38,096 - __main__ - INFO - Generating CSV output...
+2025-10-22 14:01:38,096 - __main__ - ERROR - Unexpected error: 'NoneType' object has no attribute 'strip'
+Traceback (most recent call last):
+  File "/Users/hank/repos/deliveries/delivery_optimizer.py", line 232, in main
+    csv_filepath = csv_generator.generate_delivery_csv(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hank/repos/deliveries/csv_generator.py", line 70, in generate_delivery_csv
+    "display_name": order.display_name,
+                    ^^^^^^^^^^^^^^^^^^
+  File "/Users/hank/repos/deliveries/orders_client.py", line 57, in display_name
+    if self.company.strip():
+       ^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+2025-10-22 14:03:46,126 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 14:03:46,126 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 14:03:46,126 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 14:03:46,126 - __main__ - INFO - Authenticating with API...
+2025-10-22 14:03:46,126 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 14:03:46,698 - auth - INFO - JWT authentication successful
+2025-10-22 14:03:46,702 - __main__ - INFO - Fetching orders...
+2025-10-22 14:03:46,703 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-23
+2025-10-22 14:03:49,888 - orders_client - INFO - Found 18 total orders, processing 18 in this page
+2025-10-22 14:03:49,889 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:03:49,889 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:03:49,889 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:03:49,889 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:03:49,890 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:03:49,890 - orders_client - INFO - Successfully fetched 13 orders with valid coordinates
+2025-10-22 14:03:49,890 - __main__ - INFO - Found 13 orders with valid coordinates
+2025-10-22 14:03:49,890 - __main__ - INFO - Using depot location: (44.0089146, -77.1508638)
+2025-10-22 14:03:49,890 - __main__ - INFO - Optimizing delivery route using auto algorithm...
+2025-10-22 14:03:49,890 - route_optimizer - INFO - Optimizing route for 13 orders using auto algorithm
+2025-10-22 14:03:49,894 - route_optimizer - INFO - Route optimization completed. Total distance: 87.83 km
+2025-10-22 14:03:49,895 - __main__ - INFO - Route optimization completed successfully
+2025-10-22 14:03:49,895 - __main__ - INFO - Total distance: 87.83 km
+2025-10-22 14:03:49,895 - __main__ - INFO - Generating CSV output...
+2025-10-22 14:03:49,904 - csv_generator - INFO - CSV file generated successfully: delivery_routes.csv
+2025-10-22 14:03:49,904 - csv_generator - INFO - Generated delivery route for 13 orders
+2025-10-22 14:03:49,904 - csv_generator - INFO - Total route distance: 87.83 km
+2025-10-22 14:03:49,908 - csv_generator - INFO - CSV validation successful: 13 delivery records found
+2025-10-22 14:03:49,908 - __main__ - INFO - ✅ Success! Delivery route CSV generated: delivery_routes.csv
+2025-10-22 14:04:26,913 - __main__ - INFO - Starting Delivery Route Optimizer
+2025-10-22 14:04:26,913 - __main__ - INFO - Configuration loaded successfully
+2025-10-22 14:04:26,914 - __main__ - INFO - Initializing API authenticator...
+2025-10-22 14:04:26,914 - __main__ - INFO - Authenticating with API...
+2025-10-22 14:04:26,914 - auth - INFO - Requesting token from https://localline.ca/api/backoffice/v2/token
+2025-10-22 14:04:27,341 - auth - INFO - JWT authentication successful
+2025-10-22 14:04:27,342 - __main__ - INFO - Fetching orders...
+2025-10-22 14:04:27,342 - orders_client - INFO - Fetching orders for fulfillment date: 2025-10-16
+2025-10-22 14:04:31,231 - orders_client - INFO - Found 22 total orders, processing 22 in this page
+2025-10-22 14:04:31,231 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,231 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,231 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,231 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,232 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,232 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,232 - orders_client - ERROR - Error processing order data: 'NoneType' object has no attribute 'get'
+2025-10-22 14:04:31,232 - orders_client - INFO - Successfully fetched 15 orders with valid coordinates
+2025-10-22 14:04:31,232 - __main__ - INFO - Found 15 orders with valid coordinates
+2025-10-22 14:04:31,232 - __main__ - INFO - Using depot location: (44.0089146, -77.1508638)
+2025-10-22 14:04:31,232 - __main__ - INFO - Optimizing delivery route using auto algorithm...
+2025-10-22 14:04:31,232 - route_optimizer - INFO - Optimizing route for 15 orders using auto algorithm
+2025-10-22 14:04:31,238 - route_optimizer - INFO - Route optimization completed. Total distance: 94.00 km
+2025-10-22 14:04:31,238 - __main__ - INFO - Route optimization completed successfully
+2025-10-22 14:04:31,238 - __main__ - INFO - Total distance: 94.00 km
+2025-10-22 14:04:31,238 - __main__ - INFO - Generating CSV output...
+2025-10-22 14:04:31,243 - csv_generator - INFO - CSV file generated successfully: delivery_routes.csv
+2025-10-22 14:04:31,243 - csv_generator - INFO - Generated delivery route for 15 orders
+2025-10-22 14:04:31,243 - csv_generator - INFO - Total route distance: 94.00 km
+2025-10-22 14:04:31,245 - csv_generator - INFO - CSV validation successful: 15 delivery records found
+2025-10-22 14:04:31,245 - __main__ - INFO - ✅ Success! Delivery route CSV generated: delivery_routes.csv

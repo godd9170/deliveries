@@ -1,0 +1,10 @@
+.env
+*.pyc
+__pycache__/
+*.csv
+.DS_Store
+venv/
+env/
+.venv/
+uv.lock
+.python-version
